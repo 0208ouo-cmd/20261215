@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>血觀音 THE BOLD, THE CORRUPT, AND THE BEAUTIFUL｜官方電影介紹</title>
+    
+    <!-- Google Fonts: 優雅襯線體與清晰內文字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- 提前在 head 定義圖片載入失敗替代函式，避免頁面渲染過程中觸發 ReferenceError -->
+    <script>
+        window.handleImageFallback = function(imgElement, labelText) {
+            if (!imgElement || imgElement.dataset.fallbackApplied) return;
+            imgElement.dataset.fallbackApplied = "true";
+            
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                    <rect width="800" height="600" fill="#1d1716"/>
+                    <rect x="24" y="24" width="752" height="552" fill="none" stroke="#A78A60" stroke-width="1" stroke-opacity="0.45"/>
+                    <text x="400" y="285" font-family="serif" font-size="22" fill="#A78A60" text-anchor="middle" letter-spacing="4">血觀音</text>
+                    <text x="400" y="325" font-family="sans-serif" font-size="14" fill="#E8DFD0" fill-opacity="0.7" text-anchor="middle" letter-spacing="2">${labelText}</text>
+                </svg>
+            `;
+            imgElement.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        };
+    </script>
+
+    <style>
+        /* ==========================================================================
+           1. 設計系統與色彩變數 (暗黑東方美學)
+           ========================================================================== */
+        :root {
+            --bg-ink: #171312;
+            --bg-ink-light: #1e1918;
+            --accent-crimson: #642B30;
+            --accent-crimson-deep: #461c20;
+            --accent-gold: #A78A60;
+            --accent-gold-light: #c6ab82;
+            --text-ivory: #E8DFD0;
+            --text-muted: #b5aba0;
+            --text-taupe: #77716A;
+
+            --font-serif-zh: 'Noto Serif TC', serif;
+            --font-sans-zh: 'Noto Sans TC', sans-serif;
+            --font-serif-en: 'Cormorant Garamond', serif;
+        }
+
+        /* ==========================================================================
+           2. 基礎重設與膠捲雜訊質感
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-ink);
+            color: var(--text-ivory);
+            font-family: var(--font-sans-zh);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-ink);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 細微電影膠捲雜訊顆粒疊層 */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        ::selection {
+            background-color: var(--accent-crimson);
+            color: var(--text-ivory);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        .en-subtitle {
+            font-family: var(--font-serif-en);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.32em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .en-subtitle::before {
+            content: "";
+            display: inline-block;
+            width: 36px;
+            height: 1px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-title {
+            font-family: var(--font-serif-zh);
+            font-size: clamp(2rem, 3.8vw, 3rem);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--text-ivory);
+            margin-bottom: 3.5rem;
+            line-height: 1.35;
+        }
+
+        /* 滾動進場動畫基礎類別 */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blur-fade {
+            opacity: 0;
+            filter: blur(12px);
+            transform: scale(1.03);
+            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .blur-fade.is-visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+        }
+
+        /* ==========================================================================
+           3. 01. HEADER｜導覽列
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: background-color 0.45s ease, padding 0.45s ease, border-color 0.45s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background-color: rgba(23, 19, 18, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(167, 138, 96, 0.25);
+        }
+
+        .nav-container {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .brand-logo {
+            font-family: var(--font-serif-en);
+            font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--text-ivory);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .brand-logo:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-family: var(--font-serif-zh);
+            font-size: 0.95rem;
+            letter-spacing: 0.16em;
+            color: var(--text-ivory);
+            text-decoration: none;
+            position: relative;
+            padding: 0.4rem 0;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: width 0.35s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Shimmer Button 光澤掃過按鈕 */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.65rem;
+            background: linear-gradient(135deg, var(--accent-crimson) 0%, var(--accent-crimson-deep) 100%);
+            border: 1px solid var(--accent-gold);
+            color: var(--text-ivory);
+            font-family: var(--font-serif-zh);
+            font-size: 0.92rem;
+            letter-spacing: 0.18em;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-shimmer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(232, 223, 208, 0.35), transparent);
+            transform: skewX(-22deg);
+            animation: shimmerSweep 3.8s infinite;
+        }
+
+        @keyframes shimmerSweep {
+            0% { left: -120%; }
+            45% { left: 160%; }
+            100% { left: 160%; }
+        }
+
+        .btn-shimmer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(167, 138, 96, 0.25);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 2.2rem;
+            border: 1px solid rgba(167, 138, 96, 0.65);
+            color: var(--text-ivory);
+            font-family: var(--font-serif-zh);
+            font-size: 0.95rem;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            background: rgba(23, 19, 18, 0.45);
+            transition: all 0.35s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            background: rgba(167, 138, 96, 0.15);
+            color: var(--accent-gold-light);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid rgba(167, 138, 96, 0.5);
+            color: var(--text-ivory);
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(23, 19, 18, 0.98);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .mobile-nav.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-nav a {
+            font-family: var(--font-serif-zh);
+            font-size: 1.4rem;
+            letter-spacing: 0.25em;
+            color: var(--text-ivory);
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+           4. 02. HERO｜電影主視覺 (無背景浮水印，純粹暗黑東方光暈與古金框線)
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 6rem;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(100, 43, 48, 0.34) 0%, rgba(23, 19, 18, 0.94) 62%, #171312 100%);
+            overflow: hidden;
+        }
+
+        .hero-frame {
+            position: absolute;
+            inset: 2.2rem;
+            border: 1px solid rgba(167, 138, 96, 0.25);
+            pointer-events: none;
+        }
+
+        .hero-frame::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(167, 138, 96, 0.12);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            text-align: center;
+        }
+
+        .hero-en-title {
+            font-family: var(--font-serif-en);
+            font-size: clamp(0.88rem, 1.5vw, 1.15rem);
+            font-weight: 600;
+            letter-spacing: 0.38em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: simpleFadeIn 1.2s ease forwards 0.2s;
+        }
+
+        .hero-zh-title {
+            font-family: var(--font-serif-zh);
+            font-size: clamp(3.8rem, 9vw, 6.8rem);
+            font-weight: 900;
+            letter-spacing: 0.28em;
+            padding-left: 0.28em;
+            color: var(--text-ivory);
+            line-height: 1.15;
+            margin-bottom: 1.8rem;
+            text-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+        }
+
+        .char-reveal {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(18px);
+            animation: charAppear 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes charAppear {
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes simpleFadeIn {
+            to { opacity: 1; }
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: simpleFadeIn 1s ease forwards 1.1s;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-serif-zh);
+            font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--accent-gold-light);
+            margin-bottom: 1.1rem;
+            opacity: 0;
+            animation: simpleFadeIn 1s ease forwards 1.25s;
+        }
+
+        .hero-subtagline {
+            font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+            color: rgba(232, 223, 208, 0.8);
+            letter-spacing: 0.12em;
+            max-width: 640px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: simpleFadeIn 1s ease forwards 1.45s;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: simpleFadeIn 1s ease forwards 1.65s;
+        }
+
+        .hero-actions .btn-shimmer {
+            padding: 0.85rem 2.2rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.2em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: var(--font-serif-en);
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--accent-gold);
+            opacity: 0.75;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 42px;
+            background: linear-gradient(180deg, var(--accent-gold), transparent);
+        }
+
+        /* ==========================================================================
+           5. 03. SYNOPSIS｜劇情介紹
+           ========================================================================== */
+        .synopsis-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .synopsis-visual {
+            position: relative;
+            border: 1px solid rgba(167, 138, 96, 0.35);
+            padding: 0.75rem;
+            background-color: var(--bg-ink-light);
+        }
+
+        .synopsis-visual img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+        }
+
+        .synopsis-quote {
+            font-family: var(--font-serif-zh);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--accent-gold-light);
+            letter-spacing: 0.14em;
+            padding-left: 1.25rem;
+            border-left: 2px solid var(--accent-crimson);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .synopsis-text {
+            font-size: 1.08rem;
+            color: rgba(232, 223, 208, 0.86);
+            line-height: 2.15;
+            letter-spacing: 0.08em;
+            text-align: justify;
+            margin-bottom: 2rem;
+        }
+
+        .synopsis-meta {
+            font-family: var(--font-serif-en);
+            font-size: 0.9rem;
+            letter-spacing: 0.25em;
+            color: var(--text-taupe);
+            text-transform: uppercase;
+        }
+
+        /* Marquee 演員跑馬燈 */
+        .marquee-wrapper {
+            margin-top: 5rem;
+            padding: 1.3rem 0;
+            border-top: 1px solid rgba(167, 138, 96, 0.2);
+            border-bottom: 1px solid rgba(167, 138, 96, 0.2);
+            overflow: hidden;
+            background-color: rgba(23, 19, 18, 0.5);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 34s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            padding-right: 2.2rem;
+            font-family: var(--font-serif-zh);
+            font-size: 1rem;
+            letter-spacing: 0.22em;
+            color: var(--text-muted);
+        }
+
+        .marquee-item .dot {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ==========================================================================
+           6. 04. MOVIE INFO｜作品資訊 (精品場刊名錄式排版)
+           ========================================================================== */
+        .info-section {
+            background-color: var(--bg-ink-light);
+            border-top: 1px solid rgba(167, 138, 96, 0.15);
+            border-bottom: 1px solid rgba(167, 138, 96, 0.15);
+        }
+
+        .info-editorial-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .info-title-showcase {
+            position: sticky;
+            top: 8rem;
+            padding: 2.5rem 0 2.5rem 2rem;
+            border-left: 2px solid var(--accent-gold);
+            background: linear-gradient(90deg, rgba(100, 43, 48, 0.14) 0%, transparent 100%);
+        }
+
+        .info-showcase-zh {
+            font-family: var(--font-serif-zh);
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            font-weight: 900;
+            letter-spacing: 0.22em;
+            color: var(--text-ivory);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-showcase-en {
+            font-family: var(--font-serif-en);
+            font-size: 1.35rem;
+            font-style: italic;
+            color: var(--accent-gold);
+            letter-spacing: 0.08em;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .info-showcase-badge {
+            display: inline-block;
+            padding: 0.4rem 1.1rem;
+            border: 1px solid rgba(167, 138, 96, 0.5);
+            font-family: var(--font-serif-zh);
+            font-size: 0.9rem;
+            letter-spacing: 0.18em;
+            color: var(--accent-gold-light);
+            background-color: rgba(23, 19, 18, 0.6);
+        }
+
+        .info-ledger-list {
+            border-top: 1px solid rgba(167, 138, 96, 0.35);
+        }
+
+        .info-ledger-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            padding: 1.65rem 0.5rem;
+            border-bottom: 1px solid rgba(167, 138, 96, 0.18);
+            align-items: baseline;
+            transition: background-color 0.35s ease, padding-left 0.35s ease;
+        }
+
+        .info-ledger-row:hover {
+            background-color: rgba(167, 138, 96, 0.05);
+            padding-left: 1.1rem;
+        }
+
+        .info-ledger-key {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-ledger-key .zh {
+            font-family: var(--font-serif-zh);
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--accent-gold);
+        }
+
+        .info-ledger-key .en {
+            font-family: var(--font-serif-en);
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-taupe);
+        }
+
+        .info-ledger-val {
+            font-family: var(--font-serif-zh);
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: var(--text-ivory);
+            line-height: 1.6;
+        }
+
+        .info-ledger-val strong {
+            font-weight: 700;
+            font-size: 1.45rem;
+            letter-spacing: 0.18em;
+        }
+
+        /* ==========================================================================
+           7. 05. CAST｜演員介紹
+           ========================================================================== */
+        .cast-main-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* 不對稱高低錯落設計 */
+        .cast-card:nth-child(2) {
+            margin-top: 3.5rem;
+        }
+
+        .cast-card:nth-child(3) {
+            margin-top: 1.5rem;
+        }
+
+        .cast-card {
+            position: relative;
+            group: cast;
+        }
+
+        .cast-img-box {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border: 1px solid rgba(167, 138, 96, 0.3);
+            background-color: var(--bg-ink-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .cast-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+            filter: contrast(1.05) brightness(0.92);
+        }
+
+        .cast-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(23, 19, 18, 0.85) 100%);
+            transition: opacity 0.5s ease;
+        }
+
+        .cast-card:hover .cast-img-box img {
+            transform: scale(1.06);
+            filter: contrast(1.1) brightness(1);
+        }
+
+        .cast-role-badge {
+            position: absolute;
+            bottom: 1.2rem;
+            left: 1.2rem;
+            z-index: 2;
+            font-family: var(--font-serif-zh);
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            color: var(--accent-gold);
+            background: rgba(23, 19, 18, 0.85);
+            padding: 0.35rem 0.9rem;
+            border-left: 2px solid var(--accent-gold);
+        }
+
+        .cast-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(167, 138, 96, 0.2);
+            padding-bottom: 0.6rem;
+        }
+
+        .cast-name {
+            font-family: var(--font-serif-zh);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--text-ivory);
+        }
+
+        .cast-role-text {
+            font-family: var(--font-serif-zh);
+            font-size: 1rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.1em;
+        }
+
+        .cast-desc {
+            font-size: 0.98rem;
+            color: rgba(232, 223, 208, 0.8);
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        /* 其他演員列表 */
+        .supporting-cast {
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(167, 138, 96, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .supporting-label {
+            font-family: var(--font-serif-en);
+            font-size: 0.95rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-gold);
+        }
+
+        .supporting-names {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            font-family: var(--font-serif-zh);
+            font-size: 1.2rem;
+            letter-spacing: 0.2em;
+            color: var(--text-ivory);
+        }
+
+        .supporting-names span {
+            position: relative;
+        }
+
+        .supporting-names span:not(:last-child)::after {
+            content: "／";
+            position: absolute;
+            right: -1.35rem;
+            color: var(--accent-gold);
+            opacity: 0.6;
+        }
+
+        /* ==========================================================================
+           8. 06. FEATURES｜作品特色
+           ========================================================================== */
+        .features-section {
+            position: relative;
+            background: radial-gradient(circle at 85% 20%, rgba(100, 43, 48, 0.18), transparent 50%);
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5rem;
+        }
+
+        .feature-row {
+            display: grid;
+            grid-template-columns: 0.3fr 1.2fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding-bottom: 4.5rem;
+            border-bottom: 1px solid rgba(167, 138, 96, 0.2);
+        }
+
+        .feature-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .feature-num {
+            font-family: var(--font-serif-en);
+            font-size: 3.5rem;
+            font-style: italic;
+            color: var(--accent-gold);
+            opacity: 0.7;
+            line-height: 1;
+        }
+
+        .feature-content h3 {
+            font-family: var(--font-serif-zh);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--text-ivory);
+            margin-bottom: 1rem;
+        }
+
+        .feature-content p {
+            font-size: 1.05rem;
+            color: rgba(232, 223, 208, 0.82);
+            line-height: 1.9;
+            max-width: 520px;
+        }
+
+        .feature-visual {
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border: 1px solid rgba(167, 138, 96, 0.25);
+            position: relative;
+        }
+
+        .feature-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .feature-row:hover .feature-visual img {
+            transform: scale(1.05);
+        }
+
+        /* ==========================================================================
+           9. 07. GALLERY｜劇照藝廊 (不規則網格 + 燈箱)
+           ========================================================================== */
+        .gallery-section {
+            background-color: var(--bg-ink-light);
+            border-top: 1px solid rgba(167, 138, 96, 0.15);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 240px;
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(167, 138, 96, 0.25);
+            cursor: pointer;
+            background-color: var(--bg-ink);
+        }
+
+        /* 6張不同比例平衡構圖 */
+        .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; } /* 主視覺海報 - 直幅大圖 */
+        .gallery-item:nth-child(2) { grid-column: span 7; grid-row: span 1; } /* 棠夫人劇照 - 橫幅 */
+        .gallery-item:nth-child(3) { grid-column: span 4; grid-row: span 1; } /* 棠寧劇照 */
+        .gallery-item:nth-child(4) { grid-column: span 3; grid-row: span 1; } /* 棠真劇照 */
+        .gallery-item:nth-child(5) { grid-column: span 7; grid-row: span 1; } /* 棠家三代女性同框 */
+        .gallery-item:nth-child(6) { grid-column: span 5; grid-row: span 1; } /* 棠府室內場景氛圍 */
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(23, 19, 18, 0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+
+        .gallery-caption-title {
+            font-family: var(--font-serif-zh);
+            font-size: 1.1rem;
+            color: var(--text-ivory);
+            letter-spacing: 0.1em;
+        }
+
+        .gallery-caption-sub {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.15em;
+            margin-top: 0.25rem;
+        }
+
+        /* 燈箱 Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 12, 11, 0.96);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-img-container {
+            max-width: 90vw;
+            max-height: 78vh;
+            position: relative;
+            border: 1px solid rgba(167, 138, 96, 0.4);
+        }
+
+        .lightbox-img-container img {
+            max-width: 100%;
+            max-height: 78vh;
+            display: block;
+            object-fit: contain;
+        }
+
+        .lightbox-info {
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+
+        .lightbox-title {
+            font-family: var(--font-serif-zh);
+            font-size: 1.25rem;
+            color: var(--text-ivory);
+            letter-spacing: 0.15em;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            background: none;
+            border: 1px solid var(--accent-gold);
+            color: var(--text-ivory);
+            width: 44px;
+            height: 44px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent-gold);
+            color: var(--bg-ink);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(23, 19, 18, 0.7);
+            border: 1px solid rgba(167, 138, 96, 0.4);
+            color: var(--text-ivory);
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .lightbox-prev { left: 2rem; }
+        .lightbox-next { right: 2rem; }
+
+        /* ==========================================================================
+           10. 08. TRAILER｜電影預告片
+           ========================================================================== */
+        .trailer-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 680px;
+            border: 1px solid rgba(167, 138, 96, 0.4);
+            overflow: hidden;
+            background-color: #000;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .trailer-cover {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease;
+        }
+
+        .trailer-cover.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .trailer-cover img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55);
+            transition: transform 0.8s ease;
+        }
+
+        .trailer-cover:hover img {
+            transform: scale(1.03);
+        }
+
+        .play-circle {
+            position: relative;
+            z-index: 3;
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            border: 1px solid var(--accent-gold);
+            background: rgba(23, 19, 18, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            transition: all 0.4s ease;
+            margin-bottom: 1.2rem;
+        }
+
+        .trailer-cover:hover .play-circle {
+            background: var(--accent-crimson);
+            color: var(--text-ivory);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(167, 138, 96, 0.5);
+        }
+
+        .play-label {
+            position: relative;
+            z-index: 3;
+            font-family: var(--font-serif-zh);
+            font-size: 1.1rem;
+            letter-spacing: 0.25em;
+            color: var(--text-ivory);
+        }
+
+        .trailer-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .trailer-external-note {
+            margin-top: 1.2rem;
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-taupe);
+        }
+
+        .trailer-external-note a {
+            color: var(--accent-gold);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* ==========================================================================
+           11. 09. AWARDS｜得獎紀錄
+           ========================================================================== */
+        .awards-section {
+            background: linear-gradient(180deg, var(--bg-ink) 0%, #1d1514 100%);
+            border-top: 1px solid rgba(167, 138, 96, 0.15);
+        }
+
+        .awards-container {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .awards-ceremony {
+            border-left: 2px solid var(--accent-gold);
+            padding-left: 1.8rem;
+        }
+
+        .awards-year {
+            font-family: var(--font-serif-en);
+            font-size: 3rem;
+            color: var(--accent-gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .awards-event {
+            font-family: var(--font-serif-zh);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--text-ivory);
+        }
+
+        .awards-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .award-item {
+            padding: 2rem;
+            border: 1px solid rgba(167, 138, 96, 0.3);
+            background: rgba(23, 19, 18, 0.6);
+            position: relative;
+        }
+
+        .award-item::before {
+            content: "✦";
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .award-category {
+            font-family: var(--font-serif-zh);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--accent-gold-light);
+            letter-spacing: 0.12em;
+            margin-bottom: 0.4rem;
+        }
+
+        .award-winner {
+            font-size: 1.05rem;
+            color: var(--text-ivory);
+            letter-spacing: 0.1em;
+        }
+
+        /* ==========================================================================
+           12. 10. FOOTER｜頁尾
+           ========================================================================== */
+        footer {
+            background-color: #110e0d;
+            border-top: 1px solid rgba(167, 138, 96, 0.3);
+            padding: 5rem 0 3rem;
+            position: relative;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 3rem;
+            padding-bottom: 3.5rem;
+            border-bottom: 1px solid rgba(167, 138, 96, 0.15);
+        }
+
+        .footer-brand h2 {
+            font-family: var(--font-serif-zh);
+            font-size: 2rem;
+            letter-spacing: 0.25em;
+            color: var(--text-ivory);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand p {
+            font-family: var(--font-serif-en);
+            font-size: 0.95rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-gold);
+        }
+
+        .footer-credits {
+            max-width: 520px;
+            font-size: 0.88rem;
+            color: var(--text-taupe);
+            line-height: 1.9;
+        }
+
+        .footer-credits strong {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .back-to-top {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.8rem 1.4rem;
+            font-family: var(--font-serif-zh);
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-gold);
+            color: var(--bg-ink);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-taupe);
+        }
+
+        /* ==========================================================================
+           13. RWD 響應式設計 (1920px / 1440px / 768px / 390px / 375px)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .synopsis-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+            .info-editorial-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .info-title-showcase {
+                position: static;
+            }
+            .feature-row {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .feature-num {
+                font-size: 2.5rem;
+            }
+            .awards-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 5.5rem 0;
+            }
+            .hero-frame {
+                inset: 1rem;
+            }
+            .cast-main-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+            .cast-card:nth-child(2),
+            .cast-card:nth-child(3) {
+                margin-top: 0;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 260px;
+            }
+            .gallery-item:nth-child(n) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .gallery-item:nth-child(1) {
+                grid-row: span 2;
+            }
+            .awards-list {
+                grid-template-columns: 1fr;
+            }
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container, .nav-container {
+                padding: 0 1.25rem;
+            }
+            .info-ledger-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+                padding: 1.35rem 0.25rem;
+            }
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-shimmer, .btn-outline {
+                width: 100%;
+            }
+            .lightbox-nav {
+                width: 38px;
+                height: 38px;
+            }
+            .lightbox-prev { left: 0.75rem; }
+            .lightbox-next { right: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         01. HEADER｜導覽列
+         ====================================================================== -->
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="#hero" class="brand-logo">THE BOLD, THE CORRUPT, AND THE BEAUTIFUL</a>
+
+            <nav aria-label="主要導覽">
+                <ul class="nav-links">
+                    <li><a href="#hero" class="nav-link">首頁</a></li>
+                    <li><a href="#synopsis" class="nav-link">劇情介紹</a></li>
+                    <li><a href="#info" class="nav-link">作品資訊</a></li>
+                    <li><a href="#cast" class="nav-link">演員介紹</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="#trailer" class="btn-shimmer" onclick="triggerPlayTrailer(event)">觀看預告</a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 手機版全螢幕導覽選單 -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#hero" class="mobile-link">首頁</a>
+        <a href="#synopsis" class="mobile-link">劇情介紹</a>
+        <a href="#info" class="mobile-link">作品資訊</a>
+        <a href="#cast" class="mobile-link">演員介紹</a>
+        <a href="#trailer" class="mobile-link" style="color: var(--accent-gold);">觀看預告片</a>
+    </div>
+
+    <!-- ======================================================================
+         02. HERO｜電影主視覺
+         ====================================================================== -->
+    <section id="hero" class="hero-section">
+        <div class="hero-frame" aria-hidden="true"></div>
+
+        <div class="hero-content">
+            <div class="hero-en-title">THE BOLD, THE CORRUPT, AND THE BEAUTIFUL</div>
+            <h1 class="hero-zh-title" id="hero-animated-title">血觀音</h1>
+            <div class="hero-divider"></div>
+            <p class="hero-tagline">笑到最後的，才是真正的贏家。</p>
+            <p class="hero-subtagline">
+                在權力與慾望交織的世界裡，最親密的人，也可能藏著最深的秘密。
+            </p>
+            <div class="hero-actions">
+                <a href="#synopsis" class="btn-outline">探索故事</a>
+                <a href="#trailer" class="btn-shimmer" onclick="triggerPlayTrailer(event)">觀看預告片</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+            <span>SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         03. SYNOPSIS｜劇情介紹
+         ====================================================================== -->
+    <section id="synopsis" class="section-padding">
+        <div class="container">
+            <div class="synopsis-grid">
+                <div class="synopsis-visual blur-fade">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/zh/3/3a/The_Bold%2C_the_Corrupt%2C_and_the_Beautiful_poster.jpg"
+                        alt="《血觀音》電影主視覺"
+                        onerror="handleImageFallback(this, '《血觀音》電影主視覺')"
+                    >
+                </div>
+
+                <div class="fade-up">
+                    <div class="en-subtitle">BEHIND THE BEAUTIFUL LIES</div>
+                    <h2 class="section-title">一場優雅的權力遊戲</h2>
+
+                    <blockquote class="synopsis-quote">
+                        「世上最可怕的不是眼前的刑罰，而是那無愛的未來。」
+                    </blockquote>
+
+                    <p class="synopsis-text">
+                        在南台灣的棠府，棠夫人憑藉圓融手腕穿梭於政商權貴之間，大女兒棠寧努力尋求母親的肯定，小女兒棠真則安靜觀察、順從母命。一場涉及土地開發與權力利益的事件，伴隨好友一家慘遭滅門，讓棠家三代女性被捲入複雜的陰謀。愛、親情與利益交錯，每個人都戴著面具，在看似平靜的日常中暗自盤算。
+                    </p>
+
+                    <div class="synopsis-meta">A FILM BY YANG YA-CHE ・ TAIWAN 2017</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         04. MOVIE INFO｜作品資訊 (精品場刊名錄式排版)
+         ====================================================================== -->
+    <section id="info" class="section-padding info-section">
+        <div class="container">
+            <div class="fade-up">
+                <div class="en-subtitle">MOVIE INFORMATION</div>
+                <h2 class="section-title">作品資料</h2>
+            </div>
+
+            <div class="info-editorial-layout fade-up">
+                <!-- 左側：電影核心識別 -->
+                <div class="info-title-showcase">
+                    <div class="info-showcase-zh">血觀音</div>
+                    <div class="info-showcase-en">The Bold, the Corrupt, and the Beautiful</div>
+                    <span class="info-showcase-badge">輔導十五級｜112 分鐘</span>
+                </div>
+
+                <!-- 右側：條列式典藏規格名錄 -->
+                <dl class="info-ledger-list">
+                    <div class="info-ledger-row">
+                        <dt class="info-ledger-key">
+                            <span class="zh">導演／編劇</span>
+                            <span class="en">Director & Writer</span>
+                        </dt>
+                        <dd class="info-ledger-val"><strong>楊雅喆</strong></dd>
+                    </div>
+
+                    <div class="info-ledger-row">
+                        <dt class="info-ledger-key">
+                            <span class="zh">上映日期</span>
+                            <span class="en">Release Date</span>
+                        </dt>
+                        <dd class="info-ledger-val">2017 年 11 月 24 日</dd>
+                    </div>
+
+                    <div class="info-ledger-row">
+                        <dt class="info-ledger-key">
+                            <span class="zh">電影類型</span>
+                            <span class="en">Genre</span>
+                        </dt>
+                        <dd class="info-ledger-val">劇情、犯罪、懸疑</dd>
+                    </div>
+
+                    <div class="info-ledger-row">
+                        <dt class="info-ledger-key">
+                            <span class="zh">製作國家</span>
+                            <span class="en">Country</span>
+                        </dt>
+                        <dd class="info-ledger-val">台灣</dd>
+                    </div>
+
+                    <div class="info-ledger-row">
+                        <dt class="info-ledger-key">
+                            <span class="zh">對白語言</span>
+                            <span class="en">Languages</span>
+                        </dt>
+                        <dd class="info-ledger-val">國語、台語、粵語、日語</dd>
+                    </div>
+
+                    <div class="info-ledger-row">
+                        <dt class="info-ledger-key">
+                            <span class="zh">片長與分級</span>
+                            <span class="en">Runtime & Rating</span>
+                        </dt>
+                        <dd class="info-ledger-val">112 分鐘 ／ 輔導十五級</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         05. CAST｜演員介紹
+         ====================================================================== -->
+    <section id="cast" class="section-padding">
+        <div class="container">
+            <div class="fade-up">
+                <div class="en-subtitle">THE WOMEN OF TANG FAMILY</div>
+                <h2 class="section-title">她們的故事</h2>
+            </div>
+
+            <div class="cast-main-grid">
+                <!-- 惠英紅｜飾 棠夫人 -->
+                <article class="cast-card fade-up">
+                    <div class="cast-img-box blur-fade">
+                        <img 
+                            src="23270193_135518687103502_7580917468238190744_o.jpg" 
+                            alt="惠英紅 飾 棠夫人"
+                            onerror="handleImageFallback(this, '惠英紅｜棠夫人')"
+                        >
+                        <div class="cast-img-overlay"></div>
+                        <span class="cast-role-badge">飾 棠夫人</span>
+                    </div>
+                    <div class="cast-header">
+                        <h3 class="cast-name">惠英紅</h3>
+                        <span class="cast-role-text">棠家掌權者</span>
+                    </div>
+                    <p class="cast-desc">
+                        棠家的核心人物，擅長觀察人心、掌握局勢，長年穿梭於政商權貴之間，以圓融手腕維繫家族利益。外表優雅沉穩，內心卻有自己的盤算。
+                    </p>
+                </article>
+
+                <!-- 吳可熙｜飾 棠寧 -->
+                <article class="cast-card fade-up">
+                    <div class="cast-img-box blur-fade">
+                        <img 
+                            src="15.jpg" 
+                            alt="吳可熙 飾 棠寧"
+                            onerror="handleImageFallback(this, '吳可熙｜棠寧')"
+                        >
+                        <div class="cast-img-overlay"></div>
+                        <span class="cast-role-badge">飾 棠寧</span>
+                    </div>
+                    <div class="cast-header">
+                        <h3 class="cast-name">吳可熙</h3>
+                        <span class="cast-role-text">棠家長女</span>
+                    </div>
+                    <p class="cast-desc">
+                        棠夫人的大女兒，個性敏感而帶有鋒芒，努力配合母親的安排，渴望得到母親的肯定，卻也有自己的心思。
+                    </p>
+                </article>
+
+                <!-- 文淇｜飾 棠真 -->
+                <article class="cast-card fade-up">
+                    <div class="cast-img-box blur-fade">
+                        <img 
+                            src="images.jpg" 
+                            alt="文淇 飾 棠真"
+                            onerror="handleImageFallback(this, '文淇｜棠真')"
+                        >
+                        <div class="cast-img-overlay"></div>
+                        <span class="cast-role-badge">飾 棠真</span>
+                    </div>
+                    <div class="cast-header">
+                        <h3 class="cast-name">文淇</h3>
+                        <span class="cast-role-text">棠家小女</span>
+                    </div>
+                    <p class="cast-desc">
+                        棠夫人的小女兒，乖巧安靜，習慣觀察周遭的一切，表面順從母親，卻在家族與權力關係中逐漸看見不同的世界。
+                    </p>
+                </article>
+            </div>
+
+            <!-- 其他演出陣容 -->
+            <div class="supporting-cast fade-up">
+                <div class="supporting-label">FEATURING CAST｜聯合演出</div>
+                <div class="supporting-names">
+                    <span>柯佳嬿</span>
+                    <span>陳莎莉</span>
+                    <span>秀蘭瑪雅</span>
+                    <span>王月</span>
+                    <span>溫貞菱</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marquee 水平移動文字效果 -->
+        <div class="marquee-wrapper" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-item">
+                    <span>惠英紅 KARA WAI</span><span class="dot">✦</span>
+                    <span>吳可熙 WU KE-XI</span><span class="dot">✦</span>
+                    <span>文淇 VICKY CHEN</span><span class="dot">✦</span>
+                    <span>柯佳嬿 ALICE KO</span><span class="dot">✦</span>
+                    <span>陳莎莉 CHEN SHA-LI</span><span class="dot">✦</span>
+                    <span>秀蘭瑪雅 SHOWLEN MAYA</span><span class="dot">✦</span>
+                    <span>王月 WANG YUEH</span><span class="dot">✦</span>
+                    <span>溫貞菱 WEN CHEN-LING</span><span class="dot">✦</span>
+                </div>
+                <div class="marquee-item">
+                    <span>惠英紅 KARA WAI</span><span class="dot">✦</span>
+                    <span>吳可熙 WU KE-XI</span><span class="dot">✦</span>
+                    <span>文淇 VICKY CHEN</span><span class="dot">✦</span>
+                    <span>柯佳嬿 ALICE KO</span><span class="dot">✦</span>
+                    <span>陳莎莉 CHEN SHA-LI</span><span class="dot">✦</span>
+                    <span>秀蘭瑪雅 SHOWLEN MAYA</span><span class="dot">✦</span>
+                    <span>王月 WANG YUEH</span><span class="dot">✦</span>
+                    <span>溫貞菱 WEN CHEN-LING</span><span class="dot">✦</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         06. FEATURES｜作品特色
+         ====================================================================== -->
+    <section id="features" class="section-padding features-section">
+        <div class="container">
+            <div class="fade-up">
+                <div class="en-subtitle">THE BEAUTY OF DARKNESS</div>
+                <h2 class="section-title">美麗表象之下</h2>
+            </div>
+
+            <div class="features-list">
+                <!-- 主題 01 -->
+                <div class="feature-row fade-up">
+                    <div class="feature-num">01</div>
+                    <div class="feature-content">
+                        <h3>權力與利益</h3>
+                        <p>透過土地開發、政商關係與利益交換，呈現權力網絡中的複雜人性。</p>
+                    </div>
+                    <div class="feature-visual blur-fade">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80" 
+                            alt="權力與利益視覺意象"
+                            onerror="handleImageFallback(this, '01 POWER & INTEREST')"
+                        >
+                    </div>
+                </div>
+
+                <!-- 主題 02 -->
+                <div class="feature-row fade-up">
+                    <div class="feature-num">02</div>
+                    <div class="feature-content">
+                        <h3>女性與家族</h3>
+                        <p>以三代女性為故事核心，描繪母女關係、情感依附與家族中的權力角力。</p>
+                    </div>
+                    <div class="feature-visual blur-fade">
+                        <img 
+                            src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80" 
+                            alt="女性與家族視覺意象"
+                            onerror="handleImageFallback(this, '02 WOMEN & FAMILY')"
+                        >
+                    </div>
+                </div>
+
+                <!-- 主題 03 -->
+                <div class="feature-row fade-up">
+                    <div class="feature-num">03</div>
+                    <div class="feature-content">
+                        <h3>人性與謊言</h3>
+                        <p>每個角色都有不同立場與目的，真相隱藏在對話、眼神與看似平常的互動之中。</p>
+                    </div>
+                    <div class="feature-visual blur-fade">
+                        <img 
+                            src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=80" 
+                            alt="人性與謊言視覺意象"
+                            onerror="handleImageFallback(this, '03 HUMANITY & LIES')"
+                        >
+                    </div>
+                </div>
+
+                <!-- 主題 04 -->
+                <div class="feature-row fade-up">
+                    <div class="feature-num">04</div>
+                    <div class="feature-content">
+                        <h3>精緻視覺美學</h3>
+                        <p>以華麗場景、服裝造型與細膩構圖，營造優雅外表與黑暗內在之間的強烈反差。</p>
+                    </div>
+                    <div class="feature-visual blur-fade">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80" 
+                            alt="精緻視覺美學意象"
+                            onerror="handleImageFallback(this, '04 VISUAL AESTHETICS')"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         08. AWARDS｜得獎紀錄
+         ====================================================================== -->
+    <section id="awards" class="section-padding awards-section">
+        <div class="container">
+            <div class="fade-up">
+                <div class="en-subtitle">AWARDS & RECOGNITION</div>
+                <h2 class="section-title">榮耀與肯定</h2>
+            </div>
+
+            <div class="awards-container fade-up">
+                <div class="awards-ceremony">
+                    <div class="awards-year">2017</div>
+                    <div class="awards-event">第 54 屆金馬獎</div>
+                    <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.95rem;">
+                        54th Golden Horse Awards
+                    </p>
+                </div>
+
+                <div class="awards-list">
+                    <div class="award-item">
+                        <div class="award-category">最佳劇情片</div>
+                        <div class="award-winner">《血觀音》</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-category">最佳女主角</div>
+                        <div class="award-winner">惠英紅</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-category">最佳女配角</div>
+                        <div class="award-winner">文淇</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-category">觀眾票選最佳影片</div>
+                        <div class="award-winner">《血觀音》</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         09. TRAILER｜電影預告片
+         ====================================================================== -->
+    <section id="trailer" class="section-padding">
+        <div class="container">
+            <div class="fade-up">
+                <div class="en-subtitle">OFFICIAL TRAILER</div>
+                <h2 class="section-title">進入棠府的世界</h2>
+            </div>
+
+            <div class="trailer-wrapper blur-fade" id="trailer-container">
+                <!-- 預告片封面遮罩 -->
+                <div class="trailer-cover" id="trailer-cover" role="button" tabindex="0" aria-label="播放官方預告片">
+                    <img 
+                        src="https://upload.wikimedia.org/wikipedia/zh/3/3a/The_Bold%2C_the_Corrupt%2C_and_the_Beautiful_poster.jpg" 
+                        alt="血觀音官方預告片封面"
+                        onerror="handleImageFallback(this, 'OFFICIAL TRAILER')"
+                    >
+                    <div class="play-circle">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                    </div>
+                    <span class="play-label">點擊播放官方預告片</span>
+                </div>
+
+                <!-- YouTube 官方預告片嵌入式播放器 -->
+                <iframe 
+                    id="youtube-player"
+                    class="trailer-iframe"
+                    src=""
+                    data-src="https://www.youtube.com/embed/sBcKw6WAGM8?si=lMotRbcBUfIBW7iT&autoplay=1&rel=0"
+                    title="《血觀音》官方預告片"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+            <div class="trailer-external-note">
+                若無法於頁面內播放，請直接前往 
+                <a href="https://youtu.be/sBcKw6WAGM8?si=lMotRbcBUfIBW7iT" target="_blank" rel="noopener noreferrer">
+                    YouTube 觀看《血觀音》官方預告片 ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         10. FOOTER｜頁尾
+         ====================================================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2>血觀音</h2>
+                    <p>THE BOLD, THE CORRUPT, AND THE BEAUTIFUL</p>
+                    <p style="color: var(--text-muted); margin-top: 0.8rem; font-family: var(--font-sans-zh); letter-spacing: 0.1em;">
+                        導演／編劇：楊雅喆
+                    </p>
+                </div>
+
+                <div class="footer-credits">
+                    <p><strong>資料來源與圖片來源標示：</strong></p>
+                    <p>
+                        1. 電影基本資料、演職員表與第 54 屆金馬獎得獎紀錄整理自公開電影資料庫與台北金馬影展官方紀錄。<br>
+                        2. 電影主視覺海報與演員公開活動影像取自 Wikimedia Commons 公開授權條款；部分氛圍示意圖取自 Unsplash 免費圖庫；其餘特定場景劇照已標註「待確認劇照替換」，實際商業發布時應替換為發行商（中環國際娛樂／原子映象）正式授權劇照。<br>
+                        3. 官方預告片連結來源：YouTube 官方預告（https://youtu.be/sBcKw6WAGM8?si=lMotRbcBUfIBW7iT）。
+                    </p>
+                </div>
+
+                <div>
+                    <button class="back-to-top" id="back-to-top" aria-label="返回頁首">
+                        <span>↑</span> 返回頁首
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2017 中環國際娛樂 / 原子映象 電影作品介紹專題網頁（非商業展示用途）</div>
+                <div>DESIGNED FOR CINEMATIC STORYTELLING</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         JAVASCRIPT 互動與動畫控制
+         ====================================================================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            /**
+             * 1. Hero 主視覺標題逐字浮現動畫 (Text Animate)
+             */
+            const heroTitle = document.getElementById("hero-animated-title");
+            if (heroTitle) {
+                const text = heroTitle.textContent.trim();
+                heroTitle.innerHTML = "";
+                [...text].forEach((char, idx) => {
+                    const span = document.createElement("span");
+                    span.textContent = char;
+                    span.className = "char-reveal";
+                    span.style.animationDelay = `${0.35 + idx * 0.25}s`;
+                    heroTitle.appendChild(span);
+                });
+            }
+
+            /**
+             * 3. 導覽列滾動背景變化與目前區塊高亮
+             */
+            const header = document.getElementById("main-header");
+            const sections = document.querySelectorAll("section[id]");
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            function updateHeaderOnScroll() {
+                if (!header) return;
+                if (window.scrollY > 60) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+
+                // 偵測目前所在區塊
+                let currentId = "";
+                sections.forEach(section => {
+                    const top = section.offsetTop - 160;
+                    const height = section.offsetHeight;
+                    if (window.scrollY >= top && window.scrollY < top + height) {
+                        currentId = section.getAttribute("id");
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === `#${currentId}`) {
+                        link.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+            updateHeaderOnScroll();
+
+            /**
+             * 4. 手機版選單開關互動
+             */
+            const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            const mobileNav = document.getElementById("mobile-nav");
+            const mobileLinks = document.querySelectorAll(".mobile-link");
+
+            function toggleMobileMenu() {
+                const isOpen = mobileNav.classList.toggle("open");
+                mobileMenuBtn.setAttribute("aria-expanded", isOpen);
+                document.body.style.overflow = isOpen ? "hidden" : "";
+            }
+
+            mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    mobileNav.classList.remove("open");
+                    mobileMenuBtn.setAttribute("aria-expanded", "false");
+                    document.body.style.overflow = "";
+                });
+            });
+
+            /**
+             * 5. Intersection Observer API 滾動進場動畫 (Blur Fade & Fade Up)
+             */
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px 0px -80px 0px",
+                threshold: 0.12
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll(".blur-fade, .fade-up").forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            /**
+             * 7. 官方預告片播放器控制
+             */
+            const trailerCover = document.getElementById("trailer-cover");
+            const youtubePlayer = document.getElementById("youtube-player");
+
+            function startTrailerVideo() {
+                if (!trailerCover.classList.contains("hidden")) {
+                    trailerCover.classList.add("hidden");
+                    youtubePlayer.src = youtubePlayer.dataset.src;
+                }
+            }
+
+            trailerCover.addEventListener("click", startTrailerVideo);
+            trailerCover.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    startTrailerVideo();
+                }
+            });
+
+            // 提供全域函式讓 Hero 與導覽列的「觀看預告」按鈕能平滑滾動並自動觸發播放
+            window.triggerPlayTrailer = function(e) {
+                const trailerSection = document.getElementById("trailer");
+                if (trailerSection) {
+                    e.preventDefault();
+                    trailerSection.scrollIntoView({ behavior: "smooth" });
+                    setTimeout(startTrailerVideo, 600);
+                }
+            };
+
+            /**
+             * 8. 返回頁首按鈕
+             */
+            const backToTopBtn = document.getElementById("back-to-top");
+            backToTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        });
+    </script>
+</body>
+</html>
